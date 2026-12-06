@@ -1,0 +1,134 @@
+.calculator {
+  --calc-key-size: 56px;
+  width: 320px;
+  height: 560px;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calculator__display {
+  height: 160px;
+  background: var(--cyan);
+  color: var(--white);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  border-bottom: 2px solid var(--black);
+}
+
+.calculator__expr {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  text-align: right;
+  font-size: 22px;
+  letter-spacing: -0.1em;
+  color: #0b6f6f;
+}
+
+.calculator__equals {
+  margin: 0 0 28px;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.calculator__result {
+  margin: 0 0 28px;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+}
+
+.calculator__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.calculator__body::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  height: 2px;
+  background: var(--black);
+}
+
+.calculator__grid {
+  position: relative;
+  width: 240px;
+  display: grid;
+  grid-template-columns: repeat(3, var(--calc-key-size));
+  grid-template-rows: repeat(5, var(--calc-key-size));
+  align-content: start;
+  padding: 12px;
+  column-gap: 24px;
+  border-right: 2px solid var(--black);
+}
+
+.calculator__key,
+.calculator__op-side {
+  box-sizing: border-box;
+  width: var(--calc-key-size);
+  height: var(--calc-key-size);
+  min-width: var(--calc-key-size);
+  min-height: var(--calc-key-size);
+  flex: 0 0 var(--calc-key-size);
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  font-size: 36px;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 0;
+}
+
+.calculator__key:hover,
+.calculator__op-side:hover {
+  background: rgba(1, 1, 44, 0.06);
+}
+
+.calculator__key--fn {
+  font-weight: 400;
+}
+
+.calculator__key--back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calculator__key--back img {
+  display: block;
+  transform: rotate(180deg);
+}
+
+.calculator__spacer {
+  pointer-events: none;
+}
+
+.calculator__ops {
+  width: 80px;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.calculator__op-side {
+  color: var(--white);
+}
+
+.calculator__op-side:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

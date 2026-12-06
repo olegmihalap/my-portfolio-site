@@ -1,0 +1,84 @@
+:root {
+  --black: #01012c;
+  --yellow: #f4f91f;
+  --cyan: #1badad;
+  --primary: #0054f9;
+  --white: #ffffff;
+  --page-width: 1440px;
+  --page-height: 1020px;
+  --page-scale: 1;
+  --page-pad-x: 0px;
+  --page-pad-y: 0px;
+  --rail-viewport-height: 1020px;
+
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--white);
+  color: var(--black);
+}
+
+body.theme-black .portfolio-page {
+  background: var(--black);
+}
+
+body.theme-black .intro,
+body.theme-black .intro__title,
+body.theme-black .intro__lead,
+body.theme-black .intro__copy,
+body.theme-black .intro__stack,
+body.theme-black .intro__portfolio-label {
+  color: var(--white);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.page-scaler {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--page-width);
+  height: var(--page-height);
+  transform: translate(-50%, -50%) scale(var(--page-scale));
+  transform-origin: center center;
+  overflow: visible;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}

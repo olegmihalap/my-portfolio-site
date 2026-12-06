@@ -1,0 +1,28 @@
+.gol {
+  width: 632px;
+  height: 192px;
+  border: 2px solid var(--black);
+  border-top: none;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.gol__mount {
+  width: 632px;
+  height: 192px;
+}
+
+.gol__grid {
+  position: relative;
+  width: 632px;
+  height: 192px;
+}
+
+.gol__cell {
+  position: absolute;
+  background: var(--black);
+}
+
+.gol__cell[hidden] {
+  display: none;
+}

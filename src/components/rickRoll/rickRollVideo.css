@@ -1,0 +1,35 @@
+.rickroll {
+  flex: 0 0 932px;
+  height: 932px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--black);
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.rickroll__title {
+  margin: 0;
+  padding: 24px 32px 16px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 2.56px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.rickroll__frame {
+  flex: 1;
+  min-height: 0;
+  margin: 0 32px 32px;
+  border: 2px solid var(--black);
+  background: var(--black);
+}
+
+.rickroll__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
