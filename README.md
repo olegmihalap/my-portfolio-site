@@ -1,4 +1,4 @@
-# MySite
+# MyPortfolioSite
 
 Personal portfolio page implemented from the [Figma design](https://www.figma.com/design/waQ5CB5jAgzlDpfwjWRDIz/MySite).
 
