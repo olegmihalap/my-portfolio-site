@@ -12,7 +12,7 @@ import { MainFlip } from './portfolio/mainFlip'
 import { PageFooter } from './portfolio/pageFooter'
 import { SideRail } from './portfolio/sideRail'
 import { GITHUB_TICKER, LINKEDIN_TICKER, SITE_LINKS } from './portfolio/siteLinks'
-import './mainPage.css'
+import './MainPage.css'
 
 export function MainPage() {
   useViewportScale()
