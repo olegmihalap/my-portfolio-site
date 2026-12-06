@@ -1,47 +1,6 @@
 import { useCallback, useState } from 'react'
+import { createRootNode, subdivideAt, type QuadNode } from './clickMeTree'
 import './clickMe.css'
-
-const PALETTE = ['#1badad', '#01012c', '#0054f9', '#f4f91f'] as const
-const ROOT_COLOR = '#f4f91f'
-
-type QuadNode = {
-  id: string
-  color: string
-  children: QuadNode[] | null
-}
-
-function randomQuadColors(): string[] {
-  const colors = [...PALETTE]
-  for (let i = colors.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[colors[i], colors[j]] = [colors[j], colors[i]]
-  }
-  return colors
-}
-
-function createChildren(parentId: string): QuadNode[] {
-  return randomQuadColors().map((color, index) => ({
-    id: `${parentId}-${index}`,
-    color,
-    children: null,
-  }))
-}
-
-function subdivideAt(node: QuadNode, path: number[]): QuadNode {
-  if (path.length === 0) {
-    if (node.children) return node
-    return { ...node, children: createChildren(node.id) }
-  }
-
-  if (!node.children) return node
-
-  const [head, ...tail] = path
-  const children = node.children.map((child, index) =>
-    index === head ? subdivideAt(child, tail) : child,
-  )
-
-  return { ...node, children }
-}
 
 type CellProps = {
   node: QuadNode
@@ -81,11 +40,7 @@ function QuadCell({ node, path, onSubdivide }: CellProps) {
 }
 
 export function ClickMe() {
-  const [root, setRoot] = useState<QuadNode>(() => ({
-    id: 'root',
-    color: ROOT_COLOR,
-    children: null,
-  }))
+  const [root, setRoot] = useState(createRootNode)
 
   const onSubdivide = useCallback((path: number[]) => {
     setRoot((current) => subdivideAt(current, path))
