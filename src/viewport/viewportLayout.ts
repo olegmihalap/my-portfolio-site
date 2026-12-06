@@ -26,7 +26,8 @@ export function computeViewportLayout(
   const layoutHeight = size.height / scale
   return {
     scale,
-    padX: Math.max(0, (layoutWidth - designWidth) / 2),
+    // Extra width goes to the right so rails stay flush to the left edge.
+    padX: Math.max(0, layoutWidth - designWidth),
     padY: Math.max(0, (layoutHeight - designHeight) / 2),
     layoutWidth,
     layoutHeight,

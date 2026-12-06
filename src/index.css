@@ -66,12 +66,12 @@ body.theme-black .intro__portfolio-label {
 
 .page-scaler {
   position: absolute;
-  left: 50%;
+  left: 0;
   top: 50%;
   width: var(--page-width);
   height: var(--page-height);
-  transform: translate(-50%, -50%) scale(var(--page-scale));
-  transform-origin: center center;
+  transform: translateY(-50%) scale(var(--page-scale));
+  transform-origin: left center;
   overflow: visible;
 }
 
